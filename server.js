@@ -9,6 +9,9 @@ const { listInstrumentPresets } = require('./lib/instrument-presets');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Loopback unless deliberately opened up. Set HOST=0.0.0.0 to expose it.
+const HOST = process.env.HOST || '127.0.0.1';
+
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -208,6 +211,6 @@ app.get('*', (req, res, next) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`Psymachine web app listening on port ${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`Psymachine web app listening on ${HOST}:${PORT}`);
 });
